@@ -41,7 +41,7 @@ export const FILTERS: { id: FilterId; label: string }[] = [
   { id: 'gion', label: 'Giòn' },
 ]
 
-export const BOX_PRICES: Record<BoxSize, number> = { 4: 120000, 6: 150000 }
+export const BOX_PRICES: Record<BoxSize, number> = { 4: 120000, 6: 160000 }
 
 export interface Cover {
   id: CoverId
@@ -54,7 +54,7 @@ export interface Cover {
 
 export const COVERS: Cover[] = [
   { id: 'do-son', name: 'Đỏ Son Mộc Châu', description: 'Đỏ đô, hoa mận vàng', price: 0, base: '#790B13', trim: '#D4AF37' },
-  { id: 'gam-vang', name: 'Gấm Vàng Sum Vầy', description: 'Hoa văn gấm, viền đỏ', price: 50000, base: '#D4AF37', trim: '#790B13' },
+  { id: 'gam-vang', name: 'Gấm Vàng Sum Vầy', description: 'Hoa văn gấm, viền đỏ', price: 0, base: '#D4AF37', trim: '#790B13' },
   { id: 'toi-gian', name: 'Tối Giản Hiện Đại', description: 'Đỏ đô phối kem', price: 0, base: '#790B13', trim: '#FFF0DC' },
 ]
 
