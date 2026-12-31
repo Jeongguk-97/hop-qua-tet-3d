@@ -18,18 +18,51 @@ interface SummaryDialogProps {
 
 export function SummaryDialog({ open, onClose, size, slots, cover, cardTheme, message, sender, total }: SummaryDialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
+  const sentRef = useRef(false)
 
   useEffect(() => {
     const dialog = ref.current
     if (!dialog) return
-    if (open && !dialog.open) dialog.showModal()
-    if (!open && dialog.open) dialog.close()
-  }, [open])
+
+    if (open && !dialog.open) {
+      dialog.showModal()
+
+      if (!sentRef.current && typeof window !== 'undefined' && window.parent !== window) {
+        const itemIds = slots.filter((id): id is string => Boolean(id))
+        window.parent.postMessage(
+          {
+            type: 'HTX_QT_ADD_GIFT_BOX',
+            payload: {
+              boxType: `${size}-ngan`, // '4-ngan' hoặc '6-ngan'
+              designId: cover,
+              designName: COVERS_BY_ID[cover]?.name ?? cover,
+              itemIds,
+              card: {
+                template: cardTheme === 'red' ? 'Thiệp đỏ' : 'Thiệp vàng',
+                message: message || '',
+                signature: sender || '',
+              },
+            },
+          },
+          '*'
+        )
+        sentRef.current = true
+      }
+    }
+
+    if (!open) {
+      sentRef.current = false
+      if (dialog.open) dialog.close()
+    }
+  }, [open, size, slots, cover, cardTheme, message, sender])
 
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
+      onClose={() => {
+        sentRef.current = false
+        onClose()
+      }}
       aria-labelledby="summary-title"
       className="m-auto w-[min(92vw,480px)] rounded-xl border-2 border-secondary bg-card p-0 text-card-foreground backdrop:bg-deep/70 backdrop:backdrop-blur-sm"
     >
